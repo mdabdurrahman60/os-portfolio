@@ -4,14 +4,36 @@ import OSSelectionScreen from "./features/selection/OSSelectionScreen";
 import BootScreen from "./features/boot/BootScreen";
 import WindowsDesktop from "./os/windows/WindowsDesktop";
 import MacDesktop from "./os/mac/MacDesktop";
+import { useEffect } from "react";
 
 const App = () => {
+  useEffect(() => {
+  // initial push
+  window.history.pushState({ app: true }, "");
+
+  const handleBack = () => {
+    setPhase("selection");
+
+    // prevent exit
+    window.history.pushState({ app: true }, "");
+  };
+
+  window.addEventListener("popstate", handleBack);
+
+  return () => {
+    window.removeEventListener("popstate", handleBack);
+  };
+}, [])
   const { phase, selectedOS, setPhase, setSelectedOS } = useOSStore();
 
   const handleOSSelect = (os) => {
-    setSelectedOS(os);
-    setPhase("boot");
-  };
+  if (os.toLowerCase().includes("mac")) {
+    setSelectedOS("mac");
+  } else {
+    setSelectedOS("windows");
+  }
+  setPhase("boot");
+};
 
   const handleBootComplete = () => {
     setPhase("desktop");

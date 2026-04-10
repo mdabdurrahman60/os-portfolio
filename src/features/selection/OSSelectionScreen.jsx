@@ -51,14 +51,14 @@ const OSSelectionScreen = ({ onSelect }) => {
   const options = [
     {
       os: "Windows",
-      icon: "🪟",
+      icon: <img src="/icons/windows logo.png" className="h-12"></img> ,
       subtitle: "Taskbar, Start Menu & Microsoft Edge browser UI",
       badge: "Edge UI",
       accent: "#3b82f6",
     },
     {
       os: "macOS",
-      icon: "🍎",
+      icon: <img src="/icons/macOsLogo.png" className="h-12"></img> ,
       subtitle: "Dock, Menu Bar & Safari browser UI",
       badge: "Safari UI",
       accent: "#a78bfa",

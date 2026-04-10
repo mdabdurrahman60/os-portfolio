@@ -9,11 +9,14 @@ import Taskbar from "./Taskbar";
 import ContextMenu from "../../components/shared/ContextMenu";
 import filesystem from "../../data/filesystem";
 
+
+const folderIcon = <img src="/icons/widows_folder.png"></img>
+const contactIcon = <img src="/icons/windows-contact.png"></img>
 const desktopIcons = [
-  { label: "Projects", icon: "📁", action: () => ({ type: "explorer", data: "Projects" }) },
+  { label: "Projects", icon: folderIcon , action: () => ({ type: "explorer", data: "Projects" }) },
   { label: "Skills", icon: "⚡", action: () => ({ type: "explorer", data: "Skills" }) },
   { label: "About Me", icon: "👤", action: () => ({ type: "about", data: null }) },
-  { label: "Contact", icon: "📬", action: () => ({ type: "contact", data: null }) },
+  { label: "Contact", icon: contactIcon, action: () => ({ type: "contact", data: null }) },
   { label: "Browser", icon: "🌐", action: () => ({ type: "browser", data: "home" }) },
 ];
 
@@ -51,7 +54,7 @@ const WindowsDesktop = () => {
       { icon: "⚡", label: "Open Skills", action: () => launch({ type: "explorer", data: "Skills" }) },
       { type: "separator" },
       { icon: "👤", label: "About Me", action: () => launch({ type: "about", data: null }) },
-      { icon: "📬", label: "Contact", action: () => launch({ type: "contact", data: null }) },
+      { icon: contactIcon, label: "Contact", action: () => launch({ type: "contact", data: null }) },
       { type: "separator" },
       { icon: "🔄", label: "Switch OS", action: reset },
     ]);

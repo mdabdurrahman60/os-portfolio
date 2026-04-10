@@ -8,11 +8,14 @@ import MenuBar from "./MenuBar";
 import Dock from "./Dock";
 import ContextMenu from "../../components/shared/ContextMenu";
 
+
+const folderIcon = <img src="/icons/mac-folder.png"></img>
+const contactIcon = <img src="/icons/mac-contact.png"></img>
 const desktopIcons = [
-  { label: "Projects", icon: "📁", type: "explorer", data: "Projects" },
+  { label: "Projects", icon: folderIcon, type: "explorer", data: "Projects" },
   { label: "Skills",   icon: "⚡", type: "explorer", data: "Skills"   },
   { label: "About Me", icon: "👤", type: "about",    data: null       },
-  { label: "Contact",  icon: "📬", type: "contact",  data: null       },
+  { label: "Contact",  icon: contactIcon, type: "contact",  data: null       },
 ];
 
 const MacDesktop = () => {
@@ -52,7 +55,7 @@ const MacDesktop = () => {
       { icon: "⚡", label: "Skills",       action: () => launch({ type: "explorer", data: "Skills"   }) },
       { type: "separator" },
       { icon: "👤", label: "About Me",     action: () => launch({ type: "about",    data: null       }) },
-      { icon: "📬", label: "Contact",      action: () => launch({ type: "contact",  data: null       }) },
+      { icon: contactIcon , label: "Contact",      action: () => launch({ type: "contact",  data: null       }) },
       { type: "separator" },
       { icon: "🔄", label: "Switch OS",    action: reset },
     ]);
